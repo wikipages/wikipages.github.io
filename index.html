@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the latest articles, guides and insights.">
+  <title>Blog — Home</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fc;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #68738a;
+      --line: #e7eaf1;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --shadow: 0 12px 32px rgba(26, 35, 58, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      background: rgba(255,255,255,.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-link { color: var(--muted); font-size: .95rem; font-weight: 600; }
+    .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 58px auto 34px;
+      padding: 48px;
+      border: 1px solid #e5e7ff;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #fff 0%, #f0f2ff 100%);
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 720px;
+      margin: 17px 0 12px;
+      font-size: clamp(2.2rem, 5vw, 3.7rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .hero p { max-width: 620px; margin: 0; color: var(--muted); font-size: 1.08rem; }
+    main { width: min(1120px, calc(100% - 40px)); margin: 0 auto 80px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 38px 0 20px;
+    }
+    h2 { margin: 0; font-size: 1.65rem; letter-spacing: -.035em; }
+    .count { color: var(--muted); font-size: .9rem; }
+    .posts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      min-height: 220px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 4px 16px rgba(26,35,58,.025);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c9ccff; }
+    .card-label {
+      align-self: flex-start;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 750;
+    }
+    .card h3 { margin: 18px 0 9px; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    .card p { margin: 0 0 22px; color: var(--muted); font-size: .93rem; }
+    .read-more { margin-top: auto; color: var(--accent); font-size: .9rem; font-weight: 750; }
+    .state {
+      grid-column: 1 / -1;
+      padding: 34px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed #cfd4e2;
+      border-radius: 18px;
+      color: var(--muted);
+    }
+    .state strong { display: block; color: var(--text); margin-bottom: 7px; }
+    code { background: #f0f2f7; padding: 2px 6px; border-radius: 5px; color: #39435a; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); text-align: center; padding: 25px 20px; font-size: .88rem; }
+    @media (max-width: 850px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) {
+      .nav, main, .hero { width: min(100% - 28px, 1120px); }
+      .hero { margin-top: 28px; padding: 30px 23px; border-radius: 20px; }
+      .posts { grid-template-columns: 1fr; gap: 14px; }
+      .card { min-height: 190px; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="./">My<span>Blog</span></a>
+      <a class="nav-link" href="./">Home</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Ideas • Guides • Insights</span>
+    <h1>Discover something<br>worth reading.</h1>
+    <p>Explore our latest articles, practical guides and fresh ideas — all in one place.</p>
+  </section>
+
+  <main>
+    <div class="section-head">
+      <div>
+        <h2>Latest articles</h2>
+        <div class="count" id="post-count">Loading articles…</div>
+      </div>
+    </div>
+    <section class="posts" id="posts" aria-live="polite">
+      <div class="state">Loading blog posts…</div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> MyBlog. All rights reserved.</footer>
+
+  <script>
+    const BLOG_FOLDER = './blog/';
+    const postsContainer = document.getElementById('posts');
+    const countLabel = document.getElementById('post-count');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function cleanTitle(filename) {
+      return decodeURIComponent(filename)
+        .replace(/\.html?$/i, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    async function getPostDetails(filename) {
+      const url = BLOG_FOLDER + encodeURIComponent(filename);
+      const fallback = { title: cleanTitle(filename), description: 'Open this article to read more.' };
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) return { ...fallback, url };
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const title = doc.querySelector('title')?.textContent?.trim() || fallback.title;
+        const description = doc.querySelector('meta[name="description"]')?.content?.trim()
+          || doc.querySelector('meta[property="og:description"]')?.content?.trim()
+          || doc.querySelector('h1')?.textContent?.trim()
+          || fallback.description;
+        return { title, description, url };
+      } catch {
+        return { ...fallback, url };
+      }
+    }
+
+    async function loadPosts() {
+      try {
+        // This reads the web server's directory listing. Apache directory listing
+        // (Options +Indexes) must be enabled for /blog/ for automatic discovery.
+        const response = await fetch(BLOG_FOLDER);
+        if (!response.ok) throw new Error('Could not read the blog folder.');
+        const html = await response.text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+
+        const filenames = [...doc.querySelectorAll('a[href]')]
+          .map(link => {
+            try {
+              const parsed = new URL(link.getAttribute('href'), window.location.href);
+              return decodeURIComponent(parsed.pathname.split('/').pop());
+            } catch { return ''; }
+          })
+          .filter(name => name && /\.html?$/i.test(name) && !name.startsWith('.') && name.toLowerCase() !== 'index.html');
+
+        const uniqueFiles = [...new Set(filenames)];
+        if (!uniqueFiles.length) {
+          postsContainer.innerHTML = '<div class="state"><strong>No blog posts found yet.</strong>Add any .html file inside the <code>blog</code> folder and it will appear here.</div>';
+          countLabel.textContent = '0 articles';
+          return;
+        }
+
+        const posts = await Promise.all(uniqueFiles.map(getPostDetails));
+        posts.sort((a, b) => a.title.localeCompare(b.title));
+        postsContainer.innerHTML = posts.map(post => `
+          <article class="card">
+            <span class="card-label">ARTICLE</span>
+            <h3>${escapeHTML(post.title)}</h3>
+            <p>${escapeHTML(post.description)}</p>
+            <a class="read-more" href="${escapeHTML(post.url)}">Read article <span aria-hidden="true">→</span></a>
+          </article>
+        `).join('');
+        countLabel.textContent = `${posts.length} ${posts.length === 1 ? 'article' : 'articles'}`;
+      } catch (error) {
+        postsContainer.innerHTML = `
+          <div class="state">
+            <strong>Automatic blog discovery needs server directory listing.</strong>
+            Your host is not showing the contents of <code>/blog/</code>. Enable Apache directory listing for that folder, or use a small PHP file to generate the post list. Opening this page directly as a file (file://) will not work; upload it to your web host or run it through a local web server.
+          </div>`;
+        countLabel.textContent = 'Articles could not be loaded';
+      }
+    }
+
+    loadPosts();
+  </script>
+</body>
+</html>
