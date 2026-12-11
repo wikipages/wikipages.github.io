@@ -134,7 +134,7 @@
 <body>
   <header class="site-header">
     <nav class="nav">
-      <a class="brand" href="./">My<span>Blog</span></a>
+      <a class="brand" href="./">Wiki<span>Pages</span></a>
       <a class="nav-link" href="./">Home</a>
     </nav>
   </header>
@@ -160,7 +160,7 @@
   <footer>© <span id="year"></span> MyBlog. All rights reserved.</footer>
 
   <script>
-    const BLOG_FOLDER = './blog/';
+    const BLOG_FOLDER = './';
     const postsContainer = document.getElementById('posts');
     const countLabel = document.getElementById('post-count');
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -218,7 +218,7 @@
 
         const uniqueFiles = [...new Set(filenames)];
         if (!uniqueFiles.length) {
-          postsContainer.innerHTML = '<div class="state"><strong>No blog posts found yet.</strong>Add any .html file inside the <code>blog</code> folder and it will appear here.</div>';
+          postsContainer.innerHTML = '<div class="state"><strong>No blog posts found yet.</strong>Add any .html file beside <code>index.html</code> and it will appear here.</div>';
           countLabel.textContent = '0 articles';
           return;
         }
@@ -237,8 +237,8 @@
       } catch (error) {
         postsContainer.innerHTML = `
           <div class="state">
-            <strong>Automatic blog discovery needs server directory listing.</strong>
-            Your host is not showing the contents of <code>/blog/</code>. Enable Apache directory listing for that folder, or use a small PHP file to generate the post list. Opening this page directly as a file (file://) will not work; upload it to your web host or run it through a local web server.
+            <strong>Automatic HTML file discovery needs server directory listing.</strong>
+            Your host is not showing the contents of the website's root folder. Enable Apache directory listing for the website's root folder, or use a small PHP file to generate the post list. Opening this page directly as a file (file://) will not work; upload it to your web host or run it through a local web server.
           </div>`;
         countLabel.textContent = 'Articles could not be loaded';
       }
